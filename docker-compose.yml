@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: nebesa
+      POSTGRES_PASSWORD: nebesa
+      POSTGRES_DB: nebesa
+    ports:
+      # 5433 на хосте — чтобы не конфликтовать с другими Postgres (часто 5432 занят)
+      - "5433:5432"
+    volumes:
+      - nebesa_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nebesa -d nebesa"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+
+  adminer:
+    image: adminer:4
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  migrate:
+    image: migrate/migrate:v4.18.3
+    volumes:
+      - ./backend/migrations:/migrations
+    command:
+      [
+        "-path",
+        "/migrations",
+        "-database",
+        "postgres://nebesa:nebesa@postgres:5432/nebesa?sslmode=disable",
+        "up",
+      ]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      APP_ENV: development
+      APP_PORT: "8080"
+      DATABASE_URL: postgres://nebesa:nebesa@postgres:5432/nebesa?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: development-jwt-secret-min-16-chars
+      STORAGE_PATH: /app/storage
+      FILES_URL_PREFIX: http://localhost:8080/files
+      PUBLIC_WEB_URL: http://localhost:5173
+      UPLOAD_MAX_MB: "20"
+    volumes:
+      - nebesa_storage:/app/storage
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+
+volumes:
+  nebesa_pg:
+  nebesa_storage:

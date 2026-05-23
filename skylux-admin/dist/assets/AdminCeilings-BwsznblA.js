@@ -1,0 +1,1 @@
+import{A as e}from"./AdminProductManager-Cksqjlgw.js";import{d as o,q as i,b as n}from"./index-BVsBaPy9.js";import"./admin-07V2tyG-.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const d=o({__name:"AdminCeilings",setup(r){return(t,a)=>(n(),i(e,{kind:"ceiling",title:"Каталог потолков","upload-folder":"ceilings"}))}});export{d as default};

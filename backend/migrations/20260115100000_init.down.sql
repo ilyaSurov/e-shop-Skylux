@@ -1,0 +1,16 @@
+DROP TABLE IF EXISTS audit_logs;
+DROP TABLE IF EXISTS settings;
+DROP TABLE IF EXISTS order_items;
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS gallery_items;
+DROP TABLE IF EXISTS blog_posts;
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS calculator_results;
+DROP TABLE IF EXISTS lead_comments;
+DROP TABLE IF EXISTS leads;
+DROP TABLE IF EXISTS calculator_rules;
+DROP TABLE IF EXISTS admins;
+DROP TYPE IF EXISTS order_status;
+DROP TYPE IF EXISTS product_kind;
+DROP TYPE IF EXISTS lead_status;
+DROP TYPE IF EXISTS user_role;

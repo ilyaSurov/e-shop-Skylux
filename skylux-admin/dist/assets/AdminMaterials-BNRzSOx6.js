@@ -1,0 +1,1 @@
+import{A as a}from"./AdminProductManager-Cksqjlgw.js";import{d as e,q as r,b as t}from"./index-BVsBaPy9.js";import"./admin-07V2tyG-.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const d=e({__name:"AdminMaterials",setup(o){return(i,m)=>(t(),r(a,{kind:"material",title:"Материалы и расходники","upload-folder":"materials"}))}});export{d as default};
